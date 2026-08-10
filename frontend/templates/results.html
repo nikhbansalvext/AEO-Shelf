@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Shopping Benchmark Results</title>
+
+<link rel="stylesheet"
+      href="{{ url_for('static', filename='results.css') }}">
+
+
+</head>
+
+<body>
+
+<div class="page">
+
+
+<!-- =====================================================
+     HEADER
+====================================================== -->
+
+<header class="header">
+
+    <div>
+
+        <h1>AI Shopping Benchmark</h1>
+
+        {% if results %}
+
+        <p>
+            Benchmark results for
+            <strong>
+                {{ results[0]["Client Brand"] }}
+            </strong>
+        </p>
+
+        {% endif %}
+
+    </div>
+
+
+    <a href="/" class="back-button">
+        ← New Benchmark
+    </a>
+
+</header>
+
+
+
+{% if results %}
+
+
+<!-- =====================================================
+     LEGEND
+====================================================== -->
+
+<section class="legend">
+
+    <div class="legend-title">
+        Status Legend
+    </div>
+
+    <div class="legend-item">
+
+        <span class="status green">
+            <span class="dot"></span>
+            GREEN
+        </span>
+
+        <span>
+            Client brand found in model recommendations
+        </span>
+
+    </div>
+
+
+    <div class="legend-item">
+
+        <span class="status red">
+            <span class="dot"></span>
+            RED
+        </span>
+
+        <span>
+            Client brand not found in model recommendations
+        </span>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     CONSOLIDATED SUMMARY
+====================================================== -->
+
+<section class="section">
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Consolidated Results</h2>
+
+            <p>
+                Overview of all benchmark queries
+            </p>
+
+        </div>
+
+    </div>
+
+
+
+    <div class="summary-table-wrapper">
+
+        <table class="summary-table">
+
+            <thead>
+
+                <tr>
+
+                    <th>#</th>
+
+                    <th>Query</th>
+
+                    <th>Intent</th>
+
+                    <th>GPT</th>
+
+                    <th>Gemma</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+            {% for row in results %}
+
+                <tr>
+
+                    <td class="query-number">
+                        {{ loop.index }}
+                    </td>
+
+
+                    <td class="query-text">
+
+                        {{ row["Prompt"] }}
+
+                    </td>
+
+
+                    <td>
+
+                        <span class="intent">
+                            {{ row["Intent"] }}
+                        </span>
+
+                    </td>
+
+
+                    <!-- GPT STATUS -->
+
+                    <td>
+
+                        {% if row["GPT Status"] == "GREEN" %}
+
+                            <span class="status green">
+                                <span class="dot"></span>
+                                GREEN
+                            </span>
+
+                        {% else %}
+
+                            <span class="status red">
+                                <span class="dot"></span>
+                                RED
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+
+                    <!-- GEMMA STATUS -->
+
+                    <td>
+
+                        {% if row["Gemma Status"] == "GREEN" %}
+
+                            <span class="status green">
+                                <span class="dot"></span>
+                                GREEN
+                            </span>
+
+                        {% else %}
+
+                            <span class="status red">
+                                <span class="dot"></span>
+                                RED
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                </tr>
+
+            {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     QUERY FILTER
+====================================================== -->
+
+<section class="section details-section">
+
+
+    <div class="section-header">
+
+        <div>
+
+            <h2>Query Details</h2>
+
+            <p>
+                Select a query to view the complete model responses
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="query-selector">
+
+        <label for="querySelect">
+            Select Query
+        </label>
+
+
+        <select id="querySelect">
+
+            {% for row in results %}
+
+                <option value="{{ loop.index0 }}">
+
+                    Query {{ loop.index }}
+                    — {{ row["Intent"] }}
+
+                </option>
+
+            {% endfor %}
+
+        </select>
+
+    </div>
+
+
+
+    <!-- =================================================
+         ALL QUERY DETAILS
+    ================================================== -->
+
+    <div id="queryDetails">
+
+
+    {% for row in results %}
+
+    <article
+        class="result-card query-detail"
+        data-query="{{ loop.index0 }}"
+    >
+
+
+        <!-- QUERY HEADER -->
+
+        <div class="query-header">
+
+            <div>
+
+                <span class="query-number-label">
+                    Query {{ loop.index }}
+                </span>
+
+                <span class="intent">
+                    {{ row["Intent"] }}
+                </span>
+
+            </div>
+
+
+            <span class="category">
+                {{ row["Category"] }}
+            </span>
+
+        </div>
+
+
+
+        <!-- PROMPT -->
+
+        <div class="prompt">
+
+            <span>Prompt</span>
+
+            <p>
+                {{ row["Prompt"] }}
+            </p>
+
+        </div>
+
+
+
+        <!-- MODEL COMPARISON -->
+
+        <div class="models">
+
+
+            <!-- =========================================
+                 GPT
+            ========================================== -->
+
+            <div class="model">
+
+                <div class="model-header">
+
+                    <h2>GPT</h2>
+
+
+                    {% if row["GPT Status"] == "GREEN" %}
+
+                        <span class="status green">
+                            <span class="dot"></span>
+                            GREEN
+                        </span>
+
+                    {% else %}
+
+                        <span class="status red">
+                            <span class="dot"></span>
+                            RED
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <div class="brand-result">
+
+                    <span>
+                        Client brand recommendation
+                    </span>
+
+
+                    {% if row["GPT Brand Product Recommended"] != "Not Found" %}
+
+                        <strong class="found">
+                            {{ row["GPT Brand Product Recommended"] }}
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="not-found">
+                            Not Found
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <div class="recommendations">
+
+                    <h3>
+                        Recommended Products
+                    </h3>
+
+
+                    <ol>
+
+                        {% for product in row["GPT Recommended Products"] %}
+
+                            <li>
+
+                                {% if product|lower ==
+                                      row["GPT Brand Product Recommended"]|lower %}
+
+                                    <strong class="highlight">
+                                        {{ product }}
+                                    </strong>
+
+                                {% else %}
+
+                                    {{ product }}
+
+                                {% endif %}
+
+                            </li>
+
+                        {% endfor %}
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- =========================================
+                 GEMMA
+            ========================================== -->
+
+            <div class="model">
+
+                <div class="model-header">
+
+                    <h2>Gemma</h2>
+
+
+                    {% if row["Gemma Status"] == "GREEN" %}
+
+                        <span class="status green">
+                            <span class="dot"></span>
+                            GREEN
+                        </span>
+
+                    {% else %}
+
+                        <span class="status red">
+                            <span class="dot"></span>
+                            RED
+                        </span>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <div class="brand-result">
+
+                    <span>
+                        Client brand recommendation
+                    </span>
+
+
+                    {% if row["Gemma Brand Product Recommended"] != "Not Found" %}
+
+                        <strong class="found">
+                            {{ row["Gemma Brand Product Recommended"] }}
+                        </strong>
+
+                    {% else %}
+
+                        <strong class="not-found">
+                            Not Found
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+
+
+                <div class="recommendations">
+
+                    <h3>
+                        Recommended Products
+                    </h3>
+
+
+                    <ol>
+
+                        {% for product in row["Gemma Recommended Products"] %}
+
+                            <li>
+
+                                {% if product|lower ==
+                                      row["Gemma Brand Product Recommended"]|lower %}
+
+                                    <strong class="highlight">
+                                        {{ product }}
+                                    </strong>
+
+                                {% else %}
+
+                                    {{ product }}
+
+                                {% endif %}
+
+                            </li>
+
+                        {% endfor %}
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </article>
+
+    {% endfor %}
+
+
+    </div>
+
+</section>
+
+
+{% else %}
+
+
+<div class="empty">
+
+    <h2>No benchmark results</h2>
+
+    <p>
+        Run a benchmark to generate results.
+    </p>
+
+    <a href="/" class="back-button">
+        Run Benchmark
+    </a>
+
+</div>
+
+
+{% endif %}
+
+
+</div>
+
+<!-- =========================================================
+     QUERY FILTER JAVASCRIPT
+========================================================== -->
+
+<script>
+
+    const querySelect =
+        document.getElementById("querySelect");
+
+    const queryDetails =
+        document.querySelectorAll(".query-detail");
+
+
+    function showQuery(index) {
+
+        queryDetails.forEach(function(card) {
+
+            if (card.dataset.query === index) {
+
+                card.style.display = "block";
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+    }
+
+
+    querySelect.addEventListener("change", function() {
+
+        showQuery(this.value);
+
+    });
+
+
+    // Show first query when page loads
+
+    if (querySelect) {
+
+        showQuery(querySelect.value);
+
+    }
+
+</script>
+
+</body>
+
+</html>

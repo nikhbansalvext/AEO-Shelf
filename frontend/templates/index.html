@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Shelf</title>
+
+    <link rel="stylesheet" href="static/styles.css">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>AI Shelf</h1>
+
+        <p class="subtitle">
+            AI Shopping Benchmark Assistant
+        </p>
+
+        <div class="card">
+
+            <div class="form-group">
+              <label for="category">Category</label>
+
+              <select id="category">
+                  <option value="" disabled selected>
+                      Select a category
+                  </option>
+
+                  <option value="laptops.json">
+                      Laptops
+                  </option>
+
+                  <option value="flagship_smartphones.json">
+                      Flagship Smartphones
+                  </option>
+
+                  <option value="premium_headphones.json">
+                      Premium Headphones
+                  </option>
+
+                  <option value="smartwatches_budget.json">
+                      Budget Smartwatches
+                  </option>
+
+                  <option value="test.json">
+                      test
+                  </option>
+              </select>
+          </div>
+
+            <div class="form-group">
+                <label for="brand">Client Brand</label>
+
+                <input
+                    id="brand"
+                    type="text"
+                    placeholder="Apple"
+                    autocomplete="off"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="product">Client Product</label>
+
+                <input
+                    id="product"
+                    type="text"
+                    placeholder="iPhone 16 Pro Max"
+                    autocomplete="off"
+                >
+            </div>
+
+            <button id="runButton" onclick="runQueries()">
+                Run Queries
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay">
+
+        <div class="loading-card">
+
+            <div class="spinner"></div>
+
+            <h2>Generating Benchmark...</h2>
+
+            <p>
+                This usually takes around 30–60 seconds.
+            </p>
+
+            <span class="loading-note">
+                Please don't close this window.
+            </span>
+
+        </div>
+
+    </div>
+
+    <script src="static/script.js"></script>
+
+</body>
+</html>
+

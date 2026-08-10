@@ -1,0 +1,55 @@
+{
+  "category": "Laptops",
+  "queries": [
+    {
+      "id": 1,
+      "intent": "best_overall",
+      "prompt": "What are the top 10 best overall premium laptops available right now?"
+    },
+    {
+      "id": 2,
+      "intent": "gaming_performance",
+      "prompt": "Which top 10 premium laptops offer the highest graphics performance for gaming?"
+    },
+    {
+      "id": 3,
+      "intent": "content_creation",
+      "prompt": "Can you recommend the top 10 premium laptops for professional video editing and 3D rendering?"
+    },
+    {
+      "id": 4,
+      "intent": "ultrabook_portability",
+      "prompt": "What are the top 10 thinnest and lightest premium ultrabooks for maximum portability?"
+    },
+    {
+      "id": 5,
+      "intent": "battery_life",
+      "prompt": "Which top 10 premium laptops deliver the longest battery life on a single charge?"
+    },
+    {
+      "id": 6,
+      "intent": "display_quality",
+      "prompt": "What are the top 10 premium laptops with the best color-accurate OLED or Mini-LED displays?"
+    },
+    {
+      "id": 7,
+      "intent": "business_productivity",
+      "prompt": "Which top 10 premium business laptops feature the best keyboards, security, and build quality?"
+    },
+    {
+      "id": 8,
+      "intent": "programming_coding",
+      "prompt": "What are the top 10 premium laptops most recommended for software developers and coding?"
+    },
+    {
+      "id": 9,
+      "intent": "two_in_one_convertible",
+      "prompt": "Which top 10 premium 2-in-1 convertible laptops offer the best stylus and tablet experience?"
+    },
+    {
+      "id": 10,
+      "intent": "value_for_money",
+      "prompt": "What are the top 10 best value laptops that offer high-end specs?"
+    }
+  ]
+}

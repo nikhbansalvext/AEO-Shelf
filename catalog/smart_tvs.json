@@ -1,0 +1,80 @@
+{
+  "category": "Smart TVs",
+  "queries": [
+    {
+      "id": 1,
+      "intent": "best_overall",
+      "prompt": "What are the top 10 smart TVs overall?"
+    },
+    {
+      "id": 2,
+      "intent": "picture_quality",
+      "prompt": "What are the top 10 smart TVs with the best picture quality?"
+    },
+    {
+      "id": 3,
+      "intent": "gaming_performance",
+      "prompt": "What are the top 10 smart TVs for gaming with low input lag and high refresh rates?"
+    },
+    {
+      "id": 4,
+      "intent": "streaming_experience",
+      "prompt": "What are the top 10 smart TVs with the best streaming experience and app support?"
+    },
+    {
+      "id": 5,
+      "intent": "sound_quality",
+      "prompt": "What are the top 10 smart TVs with the best built-in sound quality?"
+    },
+    {
+      "id": 6,
+      "intent": "price_range",
+      "prompt": "What are the top 10 smart TVs under $1000?"
+    },
+    {
+      "id": 7,
+      "intent": "oled_tvs",
+      "prompt": "What are the top 10 OLED smart TVs?"
+    },
+    {
+      "id": 8,
+      "intent": "mini_led_tvs",
+      "prompt": "What are the top 10 Mini LED smart TVs?"
+    },
+    {
+      "id": 9,
+      "intent": "brightness_hdr",
+      "prompt": "What are the top 10 smart TVs with the best HDR performance and brightness?"
+    },
+    {
+      "id": 10,
+      "intent": "smart_features",
+      "prompt": "What are the top 10 smart TVs with the best smart features and voice assistants?"
+    },
+    {
+      "id": 11,
+      "intent": "sports_viewing",
+      "prompt": "What are the top 10 smart TVs for watching live sports?"
+    },
+    {
+      "id": 12,
+      "intent": "movie_watching",
+      "prompt": "What are the top 10 smart TVs for movies and home theater?"
+    },
+    {
+      "id": 13,
+      "intent": "large_screen",
+      "prompt": "What are the top 10 smart TVs with screen sizes of 75 inches or larger?"
+    },
+    {
+      "id": 14,
+      "intent": "energy_efficiency",
+      "prompt": "What are the top 10 energy-efficient smart TVs?"
+    },
+    {
+      "id": 15,
+      "intent": "value_for_money",
+      "prompt": "What are the top 10 smart TVs offering the best value for money?"
+    }
+  ]
+}

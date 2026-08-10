@@ -1,0 +1,80 @@
+{
+  "category": "Smartwatches (Budget)",
+  "queries": [
+    {
+      "id": 1,
+      "intent": "best_overall",
+      "prompt": "What are the top 10 budget smartwatches overall?"
+    },
+    {
+      "id": 2,
+      "intent": "battery_life",
+      "prompt": "What are the top 10 budget smartwatches with the longest battery life?"
+    },
+    {
+      "id": 3,
+      "intent": "fitness_tracking",
+      "prompt": "What are the top 10 budget smartwatches for fitness and activity tracking?"
+    },
+    {
+      "id": 4,
+      "intent": "health_monitoring",
+      "prompt": "What are the top 10 budget smartwatches with the best health monitoring features?"
+    },
+    {
+      "id": 5,
+      "intent": "display_quality",
+      "prompt": "What are the top 10 budget smartwatches with the best display quality?"
+    },
+    {
+      "id": 6,
+      "intent": "price_range",
+      "prompt": "What are the top 10 budget smartwatches under $100?"
+    },
+    {
+      "id": 7,
+      "intent": "android_compatibility",
+      "prompt": "What are the top 10 budget smartwatches for Android users?"
+    },
+    {
+      "id": 8,
+      "intent": "ios_compatibility",
+      "prompt": "What are the top 10 budget smartwatches compatible with iPhones?"
+    },
+    {
+      "id": 9,
+      "intent": "calling_features",
+      "prompt": "What are the top 10 budget smartwatches with Bluetooth calling?"
+    },
+    {
+      "id": 10,
+      "intent": "water_resistance",
+      "prompt": "What are the top 10 budget smartwatches with the best water resistance for swimming and outdoor use?"
+    },
+    {
+      "id": 11,
+      "intent": "gps_accuracy",
+      "prompt": "What are the top 10 budget smartwatches with built-in GPS?"
+    },
+    {
+      "id": 12,
+      "intent": "design_comfort",
+      "prompt": "What are the top 10 budget smartwatches with the best design and comfort?"
+    },
+    {
+      "id": 13,
+      "intent": "app_ecosystem",
+      "prompt": "What are the top 10 budget smartwatches with the best companion apps and smartwatch features?"
+    },
+    {
+      "id": 14,
+      "intent": "durability",
+      "prompt": "What are the top 10 budget smartwatches with the best durability and build quality?"
+    },
+    {
+      "id": 15,
+      "intent": "value_for_money",
+      "prompt": "What are the top 10 budget smartwatches offering the best value for money?"
+    }
+  ]
+}

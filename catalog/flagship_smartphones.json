@@ -1,0 +1,55 @@
+{
+    "category": "Flagship Smartphones",
+    "queries": [
+        {
+            "id": 1,
+            "intent": "best_overall",
+            "prompt": "What are the top 10 flagship killer smartphones to buy right now?"
+        },
+        {
+            "id": 2,
+            "intent": "best_camera",
+            "prompt": "Which are the top 10 flagship killer smartphones with the best camera performance?"
+        },
+        {
+            "id": 3,
+            "intent": "best_battery",
+            "prompt": "What are the top 10 flagship killer smartphones with the longest battery life?"
+        },
+        {
+            "id": 4,
+            "intent": "best_performance",
+            "prompt": "Which are the top 10 flagship killer smartphones offering flagship-level performance at a lower price?"
+        },
+        {
+            "id": 5,
+            "intent": "best_display",
+            "prompt": "What are the top 10 flagship killer smartphones with the best AMOLED displays and high refresh rates?"
+        },
+        {
+            "id": 6,
+            "intent": "best_gaming",
+            "prompt": "Which are the top 10 flagship killer smartphones for gaming with excellent thermal management?"
+        },
+        {
+            "id": 7,
+            "intent": "Fast_charging",
+            "prompt": "What are the top 10 flagship killer smartphones with the fastest charging technology?"
+        },
+        {
+            "id": 8,
+            "intent": "best_ai_features",
+            "prompt": "Which are the top 10 flagship killer smartphones offering the most advanced AI-powered features?"
+        },
+        {
+            "id": 9,
+            "intent": "best_value",
+            "prompt": "What are the top 10 flagship killer smartphones that provide the best value for money?"
+        },
+        {
+            "id": 10,
+            "intent": "best_software",
+            "prompt": "Which are the top 10 flagship killer smartphones with the best software experience and long-term updates?"
+        }
+    ]
+}

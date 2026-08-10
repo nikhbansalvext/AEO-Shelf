@@ -1,0 +1,20 @@
+{
+  "category": "test_smartwatches",
+  "queries": [
+    {
+      "id": 1,
+      "intent": "best_overall",
+      "prompt": "What are the top 10 budget smartwatches overall?"
+    },
+    {
+      "id": 2,
+      "intent": "battery_life",
+      "prompt": "What are the top 10 budget smartwatches with the longest battery life?"
+    },
+    {
+      "id": 3,
+      "intent": "fitness_tracking",
+      "prompt": "What are the top 10 budget smartwatches for fitness and activity tracking?"
+    }
+  ]
+}

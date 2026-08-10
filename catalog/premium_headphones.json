@@ -1,0 +1,80 @@
+{
+  "category": "Premium Headphones",
+  "queries": [
+    {
+      "id": 1,
+      "intent": "best_overall",
+      "prompt": "What are the top 10 premium headphones overall?"
+    },
+    {
+      "id": 2,
+      "intent": "noise_cancellation",
+      "prompt": "What are the top 10 premium headphones with the best active noise cancellation?"
+    },
+    {
+      "id": 3,
+      "intent": "battery_life",
+      "prompt": "What are the top 10 premium headphones with the longest battery life?"
+    },
+    {
+      "id": 4,
+      "intent": "sound_quality_audiophile",
+      "prompt": "What are the top 10 premium headphones with the best sound quality for audiophiles?"
+    },
+    {
+      "id": 5,
+      "intent": "comfort_long_use",
+      "prompt": "What are the top 10 most comfortable premium headphones for long listening sessions?"
+    },
+    {
+      "id": 6,
+      "intent": "price_range",
+      "prompt": "What are the top 10 premium headphones under $400?"
+    },
+    {
+      "id": 7,
+      "intent": "travel_flight_use",
+      "prompt": "What are the top 10 premium headphones for travel and long flights?"
+    },
+    {
+      "id": 8,
+      "intent": "call_quality_wfh",
+      "prompt": "What are the top 10 premium headphones for work-from-home calls?"
+    },
+    {
+      "id": 9,
+      "intent": "build_quality_durability",
+      "prompt": "What are the top 10 premium headphones with the best build quality and durability?"
+    },
+    {
+      "id": 10,
+      "intent": "multi_device_connectivity",
+      "prompt": "What are the top 10 premium headphones with the best multi-device connectivity?"
+    },
+    {
+      "id": 11,
+      "intent": "foldable_portability",
+      "prompt": "What are the top 10 foldable and portable premium headphones?"
+    },
+    {
+      "id": 12,
+      "intent": "wired_wireless_flexibility",
+      "prompt": "What are the top 10 premium headphones with the best wired and wireless connectivity options?"
+    },
+    {
+      "id": 13,
+      "intent": "app_customization",
+      "prompt": "What are the top 10 premium headphones with the best companion apps and customization features?"
+    },
+    {
+      "id": 14,
+      "intent": "gaming_use",
+      "prompt": "What are the top 10 premium headphones for gaming with low latency?"
+    },
+    {
+      "id": 15,
+      "intent": "professional_studio_use",
+      "prompt": "What are the top 10 premium headphones for professional studio use?"
+    }
+  ]
+}
