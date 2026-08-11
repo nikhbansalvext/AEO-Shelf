@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Shelf Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        /* =========================================================
+        GLOBAL
+        ========================================================= */
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Arial, Helvetica, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        /* =========================================================
+        MAIN PAGE
+        ========================================================= */
+
+        .page {
+            max-width: 1500px;
+            margin: 0 auto;
+            padding: 30px 35px;
+        }
+
+        /* =========================================================
+        HEADER
+        ========================================================= */
+
+        .header {
+            margin-bottom: 25px;
+        }
+
+        .header h1 {
+            margin: 0 0 6px;
+            font-size: 32px;
+            color: #172033;
+            text-align: left;
+            background: none;
+            padding: 0;
+            border-radius: 0;
+        }
+
+        .header p {
+            margin: 0;
+            color: #667085;
+            font-size: 14px;
+        }
+
+        /* =========================================================
+        KPI CARDS
+        ========================================================= */
+
+        .kpi-container {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .kpi-card {
+            background: #ffffff;
+            color: #172033;
+            padding: 20px 15px;
+            text-align: center;
+            border-radius: 12px;
+
+            border: 1px solid #e9edf3;
+
+            box-shadow:
+                0 2px 10px rgba(0, 0, 0, 0.05);
+
+            border-top: 4px solid #0066ff;
+        }
+
+        .kpi-card h3 {
+            margin: 0 0 12px;
+            color: #667085;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .kpi-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: #172033;
+        }
+
+        /* =========================================================
+        CHART GRID
+        ========================================================= */
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+        }
+
+        /* =========================================================
+        CHART CARDS
+        ========================================================= */
+
+        .chart-container,
+        .brand-chart-container,
+        .product-chart-container {
+            width: 100%;
+            height: 370px;
+
+            margin: 0;
+            padding: 20px;
+
+            background: #ffffff;
+
+            border: 1px solid #e9edf3;
+            border-radius: 12px;
+
+            box-shadow:
+                0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .chart-container h2,
+        .brand-chart-container h2,
+        .product-chart-container h2 {
+            margin: 0 0 15px;
+
+            text-align: center;
+
+            font-size: 18px;
+            font-weight: 700;
+
+            color: #172033;
+        }
+
+        /* =========================================================
+        CHART CANVAS
+        ========================================================= */
+
+        .chart-container canvas,
+        .brand-chart-container canvas,
+        .product-chart-container canvas {
+            width: 100% !important;
+            height: 300px !important;
+        }
+
+        /* =========================================================
+        RESPONSIVE
+        ========================================================= */
+
+        @media (max-width: 1100px) {
+
+            .kpi-container {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+        }
+
+        @media (max-width: 900px) {
+
+            .page {
+                padding: 20px;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .kpi-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+        }
+
+        @media (max-width: 600px) {
+
+            .header h1 {
+                font-size: 26px;
+            }
+
+            .kpi-container {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-container,
+            .brand-chart-container,
+            .product-chart-container {
+                height: 380px;
+            }
+
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="page">
+
+        <div class="header">
+            <h1>AI Shelf Dashboard</h1>
+            <p>Overview of AI visibility and recommendation performance</p>
+        </div>
+
+        <div class="kpi-container">
+
+        <div class="kpi-card">
+            <h3>Total Queries</h3>
+            <div class="kpi-value">
+                {{ dashboard_data.kpis.total_queries }}
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <h3>GPT Visibility %</h3>
+            <div class="kpi-value">
+                {{ dashboard_data.kpis.gpt_visibility }}%
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Gemma Visibility %</h3>
+            <div class="kpi-value">
+                {{ dashboard_data.kpis.gemma_visibility }}%
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <h3>Average Rank</h3>
+            <div class="kpi-value">
+                {{ dashboard_data.kpis.average_rank }}
+            </div>
+        </div>
+
+        <div class="kpi-card">
+            <h3>AI Shelf Score</h3>
+            <div class="kpi-value">
+                {{ dashboard_data.kpis.ai_shelf_score }}
+            </div>
+        </div>
+
+    </div>
+    <!-- Dashboard data - keep these OUTSIDE the chart grid -->
+
+    <div
+        id="dashboard-data"
+        data-visibility='{{ dashboard_data.visibility_comparison | tojson | safe }}'
+        style="display: none;">
+    </div>
+
+    <div
+        id="dashboard-data-intent"
+        data-intent='{{ dashboard_data.intent_performance | tojson | e }}'
+        style="display: none;">
+    </div>
+
+    <div
+        id="dashboard-data-brand"
+        data-brand='{{ dashboard_data.brand_share | tojson | e }}'
+        data-client-brand='{{ dashboard_data.kpis.client_brand | e }}'
+        style="display: none;">
+    </div>
+
+    <div
+        id="dashboard-data-products"
+        data-products='{{ dashboard_data.top_client_products | tojson | e }}'
+        style="display: none;">
+    </div>
+
+
+    <!-- Charts -->
+
+    <div class="chart-grid">
+
+        <!-- Chart 1 -->
+        <div class="chart-container">
+            <h2>Model Visibility Comparison</h2>
+            <canvas id="visibilityChart"></canvas>
+        </div>
+
+        <!-- Chart 2 -->
+        <div class="chart-container">
+            <h2>Intent-wise Client Product Share</h2>
+            <canvas id="intentChart"></canvas>
+        </div>
+
+        <!-- Chart 3 -->
+        <div class="brand-chart-container">
+            <h2>AI Recommendation Share by Brand</h2>
+            <canvas id="brandChart"></canvas>
+        </div>
+
+        <!-- Chart 4 -->
+        <div class="product-chart-container">
+            <h2>Top Recommended Client Products</h2>
+            <canvas id="productChart"></canvas>
+        </div>
+
+    </div>
+<script>
+    const visibilityData = JSON.parse(document.getElementById('dashboard-data').dataset.visibility);
+    const ctx = document.getElementById('visibilityChart');
+
+    new Chart(ctx, {
+        type: 'bar',
+
+        data: {
+            labels: ['GPT', 'Gemma'],
+
+            datasets: [{
+                label: 'Visibility %',
+
+                data: [
+                    visibilityData.gpt,
+                    visibilityData.gemma
+                ],
+
+                backgroundColor: [
+                    '#4F81BD',
+                    '#C0504D'
+                ],
+
+                borderWidth: 0
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: false,
+                    min: 0,
+                    max: 100,
+
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    }
+                }
+            }
+        }
+    });
+    const intentData = JSON.parse(
+        document.getElementById('dashboard-data-intent').dataset.intent
+    );
+
+    const intentCtx = document.getElementById('intentChart');
+
+    new Chart(intentCtx, {
+        type: 'bar',
+
+        data: {
+            labels: intentData.map(item => item.intent),
+
+            datasets: [
+                {
+                    label: 'GPT',
+                    data: intentData.map(item => item.gpt),
+                    backgroundColor: '#4F81BD'
+                },
+                {
+                    label: 'Gemma',
+                    data: intentData.map(item => item.gemma),
+                    backgroundColor: '#C0504D'
+                }
+            ]
+        },
+
+        options: {
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+
+            scales: {
+                y: {
+                    beginAtZero: true,
+                    max: 100,
+
+                    ticks: {
+                        callback: function(value) {
+                            return value + '%';
+                        }
+                    }
+                }
+            }
+        }
+    });
+    const brandElement = document.getElementById('dashboard-data-brand');
+
+    const brandData = JSON.parse(brandElement.dataset.brand);
+
+    const clientBrand = brandElement.dataset.clientBrand
+        .trim()
+        .toLowerCase();
+
+    console.log("Client brand:", clientBrand);
+    console.log("Brands:", brandData.map(item => item.brand));
+
+    const brandCtx = document.getElementById('brandChart');
+
+    new Chart(brandCtx, {
+        type: 'bar',
+
+        data: {
+            labels: brandData.map(item => item.brand),
+
+            datasets: [{
+                label: 'Recommendations',
+
+                data: brandData.map(item => item.count),
+
+                backgroundColor: brandData.map(item =>
+                    item.brand.toLowerCase() === clientBrand
+                        ? '#4F81BD'
+                        : '#808080'
+                ),
+
+                borderWidth: 0
+            }]
+        },
+
+        options: {
+            indexAxis: 'y',
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+                x: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0
+                    },
+
+                    title: {
+                        display: true,
+                        text: 'Number of Recommendations'
+                    }
+                },
+
+                y: {
+                    ticks: {
+                        autoSkip: false
+                    }
+                }
+            }
+        }
+    });
+    const productElement =
+        document.getElementById('dashboard-data-products');
+
+    const productData =
+        JSON.parse(productElement.dataset.products);
+
+    const productCtx =
+        document.getElementById('productChart');
+
+    new Chart(productCtx, {
+        type: 'bar',
+
+        data: {
+            labels: productData.map(item => item.product),
+
+            datasets: [
+                {
+                    label: 'GPT',
+                    data: productData.map(item => item.gpt),
+                    backgroundColor: '#4F81BD'
+                },
+                {
+                    label: 'Gemma',
+                    data: productData.map(item => item.gemma),
+                    backgroundColor: '#C0504D'
+                }
+            ]
+        },
+
+        options: {
+            indexAxis: 'y',
+
+            responsive: true,
+
+            plugins: {
+                legend: {
+                    display: true
+                }
+            },
+
+            scales: {
+                x: {
+                    beginAtZero: true,
+
+                    ticks: {
+                        precision: 0
+                    },
+
+                    title: {
+                        display: true,
+                        text: 'Number of Recommendations'
+                    }
+                },
+
+                y: {
+                    ticks: {
+                        autoSkip: false
+                    }
+                }
+            }
+        }
+    });
+</script>
+</div>
+</body>
+</html>

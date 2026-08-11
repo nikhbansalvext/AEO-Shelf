@@ -1,5 +1,6 @@
 from flask import Flask, request, jsonify, render_template
 import main
+from analyzer.dashboard import export, get_dashboard_data
 
 #global vars
 latest_results = []
@@ -53,6 +54,12 @@ def results():
         "results.html",
         results=latest_results
     )
-
+@app.route("/charts")
+def charts():
+    dashboard_data = get_dashboard_data(latest_results)
+    return render_template(
+        "charts.html",
+        dashboard_data=dashboard_data
+    )
 if __name__ == "__main__":
     app.run(debug=True)
