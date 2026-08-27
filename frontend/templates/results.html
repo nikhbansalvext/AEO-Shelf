@@ -95,7 +95,117 @@
 
 </section>
 
+<!-- =========================================================
+     AI SHELF SCORE GAUGE
+     ========================================================= -->
 
+<section class="shelf-score-section">
+
+    <div class="section-header">
+        <h2>AI Shelf Score</h2>
+        <p>Overall visibility and recommendation performance across AI models</p>
+    </div>
+
+    <div class="shelf-score-card">
+
+        <div class="gauge-wrapper">
+
+            <svg
+                class="shelf-gauge"
+                viewBox="0 0 500 300"
+                aria-label="AI Shelf Score gauge"
+            >
+            <defs>
+                <linearGradient
+                    id="gaugeGradient"
+                    x1="0%"
+                    y1="0%"
+                    x2="100%"
+                    y2="0%"
+                >
+                    <stop offset="0%" stop-color="#ef4444" />
+                    <stop offset="25%" stop-color="#f97316" />
+                    <stop offset="50%" stop-color="#facc15" />
+                    <stop offset="75%" stop-color="#84cc16" />
+                    <stop offset="100%" stop-color="#22c55e" />
+                </linearGradient>
+            </defs>
+
+                <!-- Background arc -->
+                <path
+                    class="gauge-track"
+                    d="M 60 250 A 190 190 0 0 1 440 250"
+                />
+
+                <!-- Colored arc -->
+                <path
+                    class="gauge-gradient gauge-red"
+                    d="M 60 250 A 190 190 0 0 1 440 250"
+                    pathLength="100"
+                />
+
+                <!-- Tick marks -->
+                <g class="gauge-ticks">
+                    <line x1="60" y1="250" x2="72" y2="250" />
+                    <line x1="115.7" y1="115.7"
+                        x2="124.2" y2="124.2" />
+                    <line x1="250" y1="60"
+                        x2="250" y2="73" />
+                    <line x1="384.3" y1="115.7"
+                        x2="375.8" y2="124.2" />
+                    <line x1="440" y1="250"
+                        x2="428" y2="250" />
+                </g>
+
+                <!-- Score labels -->
+                <text x="48" y="280">0</text>
+                <text x="250" y="42">50</text>
+                <text x="452" y="280">100</text>
+
+                <!-- Needle -->
+                <g
+                    class="gauge-needle"
+                    id="gaugeNeedle"
+                >
+                    <line
+                        x1="250"
+                        y1="250"
+                        x2="250"
+                        y2="75"
+                    />
+                    <circle
+                        cx="250"
+                        cy="250"
+                        r="13"
+                    />
+                </g>
+
+            </svg>
+
+            <div class="gauge-score">
+
+                <div class="score-value" id="shelfScoreValue">
+                    {{ dashboard_data.kpis.ai_shelf_score }}
+                </div>
+
+                <div class="score-out-of">
+                    out of 100
+                </div>
+
+                <div
+                    class="score-status"
+                    id="shelfScoreStatus"
+                >
+                    AI Visibility
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
 
 <!-- =====================================================
      CONSOLIDATED SUMMARY
@@ -589,20 +699,110 @@
     }
 
 
-    querySelect.addEventListener("change", function() {
-
-        showQuery(this.value);
-
-    });
+    if (querySelect) {
+        querySelect.addEventListener("change", function() {
+            showQuery(this.value);
+        });
+    }
 
 
     // Show first query when page loads
 
     if (querySelect) {
-
         showQuery(querySelect.value);
-
     }
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const scoreElement =
+            document.getElementById("shelfScoreValue");
+
+        const needle =
+            document.getElementById("gaugeNeedle");
+
+        const status =
+            document.getElementById("shelfScoreStatus");
+
+        if (!scoreElement || !needle || !status) {
+            return;
+        }
+
+        let score =
+            parseFloat(scoreElement.textContent.trim());
+
+        if (isNaN(score)) {
+            score = 0;
+        }
+
+        score = Math.max(0, Math.min(100, score));
+
+        /*
+         * Gauge goes from:
+         *
+         * 0   = -90 degrees
+         * 50  =   0 degrees
+         * 100 = +90 degrees
+         */
+
+        const targetAngle = -90 + (score * 1.8);
+
+        /*
+         * Start needle at -90 degrees
+         * and animate to the actual score.
+         */
+
+        needle.setAttribute(
+            "transform",
+            "rotate(-90 250 250)"
+        );
+
+        // Animate to actual score
+        setTimeout(function () {
+
+            needle.setAttribute(
+                "transform",
+                `rotate(${targetAngle} 250 250)`
+            );
+
+        }, 100);
+
+        /*
+         * Score status
+         */
+
+        if (score < 30) {
+
+            status.textContent =
+                "Poor AI Visibility";
+
+            status.className =
+                "score-status poor";
+
+        } else if (score < 60) {
+
+            status.textContent =
+                "Needs Improvement";
+
+            status.className =
+                "score-status needs-improvement";
+
+        } else if (score < 80) {
+
+            status.textContent =
+                "Good AI Visibility";
+
+            status.className =
+                "score-status good";
+
+        } else {
+
+            status.textContent =
+                "Excellent AI Visibility";
+
+            status.className =
+                "score-status excellent";
+        }
+
+    });
 
 </script>
 

@@ -50,9 +50,11 @@ def run():
     
 @app.route("/results")
 def results():
+    dashboard_data = get_dashboard_data(latest_results)
     return render_template(
         "results.html",
-        results=latest_results
+        results=latest_results,
+        dashboard_data=dashboard_data
     )
 @app.route("/charts")
 def charts():
